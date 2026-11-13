@@ -705,7 +705,7 @@ following example:
 In this example if *audience* is set to *people*, inform behaves normally, 
 producing messages that are easy for people to read.  When *audience* is set to 
 *machines* it suppresses conversational messages and outputs errors and warnings 
-in a format called `JSON Lines <https://jsonlines.org`_, which is easy for 
+in a format called `JSON Lines <https://jsonlines.org>`_, which is easy for 
 machines to read and process.  With *JSON Lines* each line is output as 
 a complete JSON document.
 
@@ -1909,15 +1909,15 @@ results: *okay*, *warn*, *fail*, *error*.
     >>> markers = dict(
     ...     okay=('⋅', None),
     ...     warn=('−', None),
-    ...     fail=('+', None),
-    ...     error=('×', None)
+    ...     fail=('×', None),
+    ...     error=('!', None)
     ... )
 
     >>> with ProgressBar(len(results), prefix="progress: ", markers=markers) as progress:
     ...     for i in range(len(results)):
     ...         status = results[i]
     ...         progress.draw(i+1, status)
-    progress: ⋅⋅⋅⋅⋅9⋅⋅⋅⋅⋅8⋅⋅⋅⋅⋅7+++++6⋅⋅⋅⋅⋅5+++++4⋅⋅⋅⋅⋅3×××××2−−−−−1⋅⋅⋅⋅⋅0
+    progress: ⋅⋅⋅⋅⋅9⋅⋅⋅⋅⋅8⋅⋅⋅⋅⋅7×××××6⋅⋅⋅⋅⋅5×××××4⋅⋅⋅⋅⋅3!!!!!2−−−−−1⋅⋅⋅⋅⋅0
 
 In this case color was not used, but you could specify the following to render 
 the markers in color:
@@ -1927,8 +1927,8 @@ the markers in color:
     >>> markers = dict(
     ...     okay=('⋅', 'green'),
     ...     warn=('–', 'yellow'),
-    ...     fail=('+', 'magenta'),
-    ...     error=('×', 'red')
+    ...     fail=('×', 'magenta'),
+    ...     error=('!', 'red')
     ... )
 
 You can also use the :class:`Color` class:
@@ -1938,8 +1938,8 @@ You can also use the :class:`Color` class:
     >>> markers = dict(
     ...     okay=('⋅', Color('green', enable=Color.isTTY())),
     ...     warn=('–', Color('yellow', enable=Color.isTTY())),
-    ...     fail=('+', Color('magenta', enable=Color.isTTY())),
-    ...     error=('×', Color('red', enable=Color.isTTY()))
+    ...     fail=('×', Color('magenta', enable=Color.isTTY())),
+    ...     error=('!', Color('red', enable=Color.isTTY()))
     ... )
 
 The progress bar generally handles interruptions with grace. For example:
