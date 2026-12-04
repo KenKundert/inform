@@ -195,9 +195,7 @@ def is_str(arg):
         False
 
     """
-    from six import string_types
-
-    return isinstance(arg, string_types)
+    return isinstance(arg, str)
 
 
 # is_iterable {{{2
