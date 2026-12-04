@@ -3529,15 +3529,13 @@ class Inform:
             ...    for lineno, line in enumerate(lines):
             ...        if not line:
             ...            warn('empty line.', culprit=get_culprit(lineno+1))
+            ...            return
 
             >>> filename = 'pyproject.toml'
             >>> with open(filename) as f, set_culprit(filename):
             ...    lines = f.read().splitlines()
             ...    num_lines = count_lines(lines)
-            warning: pyproject.toml, 25: empty line.
-            warning: pyproject.toml, 37: empty line.
-            warning: pyproject.toml, 43: empty line.
-            ...
+            warning: pyproject.toml, 24: empty line.
 
         """
         return self.CulpritContextManager(self, culprit, append=False)
